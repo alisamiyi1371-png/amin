@@ -804,6 +804,259 @@
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+    /* Quota, VIP & Hills Members */
+    .quota-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hairline);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+    .quota-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .quota-pill.vip {
+      border-color: rgba(217, 119, 87, 0.45);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .quota-pill.hills {
+      border-color: rgba(74, 222, 128, 0.45);
+      color: var(--success);
+      background: rgba(74, 222, 128, 0.1);
+    }
+    .quota-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent);
+    }
+    .quota-pill.hills .quota-dot {
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.75);
+    }
+
+    .sidebar-plan-box {
+      padding: 10px 14px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .plan-side-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+    .plan-side-btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: rgba(217, 119, 87, 0.45);
+      transform: translateY(-1px);
+    }
+    .plan-side-btn.hills-btn {
+      background: linear-gradient(135deg, rgba(217, 119, 87, 0.16), rgba(74, 222, 128, 0.08));
+      border-color: rgba(217, 119, 87, 0.35);
+    }
+    .plan-side-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .plan-tag {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .plan-side-btn.hills-btn .plan-tag {
+      background: rgba(74, 222, 128, 0.14);
+      color: var(--success);
+    }
+
+    .plan-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .plan-overlay.open {
+      display: flex;
+      animation: fadeUp 0.18s var(--ease);
+    }
+    .plan-modal {
+      width: min(480px, 96vw);
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      box-shadow: var(--shadow-3d);
+      overflow: hidden;
+      padding: 18px;
+    }
+    .plan-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .plan-modal-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .plan-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-surface);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 16px;
+    }
+    .plan-tab {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .plan-tab.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .plan-panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .plan-panel.active {
+      display: flex;
+    }
+    .plan-info-card {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+    }
+    .plan-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .rubika-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(217, 119, 87, 0.3);
+      font-size: 13px;
+    }
+    .rubika-id {
+      direction: ltr;
+      font-family: monospace;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 13.5px;
+    }
+    .plan-input-row {
+      display: flex;
+      gap: 8px;
+    }
+    .plan-input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-main);
+      color: var(--text-primary);
+      font-family: monospace;
+      font-size: 13px;
+      direction: ltr;
+      outline: none;
+    }
+    .plan-input:focus {
+      border-color: var(--accent);
+    }
+    .plan-submit-btn {
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(145deg, #ea9274, var(--accent));
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.16s ease;
+    }
+    .plan-submit-btn:hover { transform: translateY(-1px); }
+    .hills-celebration {
+      display: none;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.42);
+      color: var(--success);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.7;
+      animation: fadeUp 0.25s var(--ease);
+    }
+    .hills-celebration.show {
+      display: block;
+    }
+    .plan-status-msg {
+      font-size: 12.5px;
+      min-height: 18px;
+      color: var(--text-secondary);
+    }
+    .plan-status-msg.err { color: var(--danger); }
+    .plan-status-msg.ok { color: var(--success); }
+
   </style>
 </head>
 <body>
@@ -820,6 +1073,65 @@
     <div class="cmd-modal">
       <input type="text" class="cmd-input" id="cmdInput" placeholder="جستجوی دستور سریع..." />
       <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+
+  <!-- VIP & Hills Members Modal -->
+  <div class="plan-overlay" id="planOverlay">
+    <div class="plan-modal">
+      <div class="plan-modal-head">
+        <div class="plan-modal-title">اشتراک VIP و اعضای هیلز</div>
+        <button class="icon-btn" id="closePlanBtn" title="بستن" aria-label="بستن">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="plan-tabs">
+        <button type="button" class="plan-tab active" id="planTabVip">اشتراک VIP</button>
+        <button type="button" class="plan-tab" id="planTabHills">اعضای هیلز</button>
+      </div>
+
+      <div class="plan-panel active" id="planPanelVip">
+        <div class="plan-info-card">
+          <div class="plan-price-row">
+            <span>پلن VIP (پیام بینهایت)</span>
+            <span>۱۰۰,۰۰۰ تومان</span>
+          </div>
+          <div>در پلن رایگان روزانه <strong>۳ پیام</strong> دارید. برای دریافت کد اشتراک بینهایت، به آیدی روبیکای زیر پیام دهید:</div>
+        </div>
+
+        <div class="rubika-box">
+          <span>آیدی روبیکا: <span class="rubika-id">@Reyh1212111111</span></span>
+          <button type="button" class="code-action-btn" id="copyRubikaBtn">کپی آیدی</button>
+        </div>
+
+        <div class="plan-input-row">
+          <input type="text" class="plan-input" id="vipKeyInput" placeholder="کد لایسنس VIP را وارد کنید..." />
+          <button type="button" class="plan-submit-btn" id="activateVipBtn">فعال‌سازی</button>
+        </div>
+        <div class="plan-status-msg" id="vipStatusMsg"></div>
+      </div>
+
+      <div class="plan-panel" id="planPanelHills">
+        <div class="plan-info-card">
+          <div class="plan-price-row">
+            <span>بخش ویژه اعضای هیلز</span>
+            <span>پریمیوم بینهایت</span>
+          </div>
+          <div>اگر عضو خانواده هیلز هستید، کد اختصاصی هیلز را وارد کنید تا اشتراک پریمیوم بینهایت شما فوراً فعال شود.</div>
+        </div>
+
+        <div class="plan-input-row">
+          <input type="text" class="plan-input" id="hillsCodeInput" placeholder="کد اختصاصی اعضای هیلز..." />
+          <button type="button" class="plan-submit-btn" id="activateHillsBtn">تأیید کد هیلز</button>
+        </div>
+
+        <div class="hills-celebration" id="hillsCelebration">
+          دمت گرم هیلزی! اشتراک پریمیوم بینهایت شما فعال شد.
+        </div>
+        <div class="plan-status-msg" id="hillsStatusMsg"></div>
+      </div>
     </div>
   </div>
 
@@ -850,6 +1162,23 @@
 
       <div class="history-list" id="historyList"></div>
 
+      <div class="sidebar-plan-box">
+        <button class="plan-side-btn" id="openVipSideBtn">
+          <span class="plan-side-left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>اشتراک VIP</span>
+          </span>
+          <span class="plan-tag">۱۰۰ هزار ت</span>
+        </button>
+        <button class="plan-side-btn hills-btn" id="openHillsSideBtn">
+          <span class="plan-side-left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+            <span>اعضای هیلز</span>
+          </span>
+          <span class="plan-tag">ویژه</span>
+        </button>
+      </div>
+
       <div class="sidebar-footer">
         <button class="theme-pill" id="themeToggleBtn">
           <span id="themeIconWrap"></span>
@@ -876,10 +1205,16 @@
             </button>
           </div>
 
-          <button class="export-btn" id="exportChatBtn" title="دانلود گفتگو">
+          <div class="topbar-group">
+            <button class="quota-pill" id="quotaPillBtn" title="وضعیت سهمیه و اشتراک">
+              <span class="quota-dot"></span>
+              <span id="quotaPillText">۳ پیام رایگان امروز</span>
+            </button>
+            <button class="export-btn" id="exportChatBtn" title="دانلود گفتگو">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             خروجی Markdown
-          </button>
+            </button>
+          </div>
         </header>
 
         <div class="chat-scroll" id="chatScroll">
@@ -1079,7 +1414,25 @@
         tabPreviewBtn: document.getElementById("tabPreviewBtn"),
         tabCodeBtn: document.getElementById("tabCodeBtn"),
         downloadArtifactBtn: document.getElementById("downloadArtifactBtn"),
-        closeArtifactBtn: document.getElementById("closeArtifactBtn")
+        closeArtifactBtn: document.getElementById("closeArtifactBtn"),
+        quotaPillBtn: document.getElementById("quotaPillBtn"),
+        quotaPillText: document.getElementById("quotaPillText"),
+        openVipSideBtn: document.getElementById("openVipSideBtn"),
+        openHillsSideBtn: document.getElementById("openHillsSideBtn"),
+        planOverlay: document.getElementById("planOverlay"),
+        closePlanBtn: document.getElementById("closePlanBtn"),
+        planTabVip: document.getElementById("planTabVip"),
+        planTabHills: document.getElementById("planTabHills"),
+        planPanelVip: document.getElementById("planPanelVip"),
+        planPanelHills: document.getElementById("planPanelHills"),
+        copyRubikaBtn: document.getElementById("copyRubikaBtn"),
+        vipKeyInput: document.getElementById("vipKeyInput"),
+        activateVipBtn: document.getElementById("activateVipBtn"),
+        vipStatusMsg: document.getElementById("vipStatusMsg"),
+        hillsCodeInput: document.getElementById("hillsCodeInput"),
+        activateHillsBtn: document.getElementById("activateHillsBtn"),
+        hillsCelebration: document.getElementById("hillsCelebration"),
+        hillsStatusMsg: document.getElementById("hillsStatusMsg")
       };
 
       let chats = loadChats();
@@ -1285,7 +1638,9 @@
         { label: "انتخاب مدل GPT-OSS 120B (قدرتمند)", hint: "Model", action: () => setModel("openai/gpt-oss-120b") },
         { label: "انتخاب مدل GPT-OSS 20B (فوق‌سریع)", hint: "Model", action: () => setModel("openai/gpt-oss-20b") },
         { label: "انتخاب مدل Qwen 3.8 27B (فارسی)", hint: "Model", action: () => setModel("qwen/qwen3.8-27b") },
-        { label: "دانلود گفتگو (Markdown)", hint: "Export", action: exportCurrentChat }
+        { label: "دانلود گفتگو (Markdown)", hint: "Export", action: exportCurrentChat },
+        { label: "اشتراک VIP (پیام بینهایت)", hint: "VIP", action: () => openPlanModal("vip") },
+        { label: "بخش اعضای هیلز", hint: "Hills", action: () => openPlanModal("hills") }
       ];
 
       function setModel(val) {
@@ -1325,6 +1680,7 @@
           els.cmdOverlay.classList.contains("open") ? closeCmd() : openCmd();
         } else if (e.key === "Escape") {
           closeCmd();
+          closePlanModal();
         }
       });
 
@@ -1716,6 +2072,16 @@
             signal: abortController.signal
           });
 
+          const quotaHeader = response.headers.get("X-Quota-Remaining");
+          if (quotaHeader !== null) {
+            if (quotaHeader === "unlimited") {
+              quotaState.isVip = true;
+            } else if (!Number.isNaN(Number(quotaHeader))) {
+              quotaState.remaining = Number(quotaHeader);
+            }
+            updateQuotaUI();
+          }
+
           if (!response.ok) {
             const errText = await response.text();
             let errMsg = "خطا در ارتباط با سرور (" + response.status + ")";
@@ -1723,6 +2089,11 @@
               const parsed = JSON.parse(errText);
               errMsg = parsed?.error?.message || parsed?.error || errMsg;
             } catch {}
+            if (response.status === 429) {
+              quotaState.remaining = 0;
+              updateQuotaUI();
+              openPlanModal("vip");
+            }
             throw new Error(errMsg);
           }
 
@@ -1779,6 +2150,117 @@
         }
       }
 
+
+      // Quota, VIP & Hills Members Logic
+      let quotaState = { remaining: 3, isVip: false, isHills: false };
+
+      function updateQuotaUI() {
+        els.quotaPillBtn.classList.remove("vip", "hills");
+        if (quotaState.isHills) {
+          els.quotaPillBtn.classList.add("hills");
+          els.quotaPillText.textContent = "عضو هیلز • بینهایت";
+        } else if (quotaState.isVip) {
+          els.quotaPillBtn.classList.add("vip");
+          els.quotaPillText.textContent = "VIP • بینهایت";
+        } else {
+          const rem = Math.max(0, Number(quotaState.remaining ?? 3));
+          els.quotaPillText.textContent = rem + " پیام رایگان امروز";
+        }
+      }
+
+      function openPlanModal(tab = "vip") {
+        els.planOverlay.classList.add("open");
+        switchPlanTab(tab);
+      }
+      function closePlanModal() {
+        els.planOverlay.classList.remove("open");
+      }
+      function switchPlanTab(tab) {
+        const isHills = tab === "hills";
+        els.planTabVip.classList.toggle("active", !isHills);
+        els.planTabHills.classList.toggle("active", isHills);
+        els.planPanelVip.classList.toggle("active", !isHills);
+        els.planPanelHills.classList.toggle("active", isHills);
+      }
+
+      els.quotaPillBtn.addEventListener("click", () => openPlanModal("vip"));
+      els.openVipSideBtn.addEventListener("click", () => openPlanModal("vip"));
+      els.openHillsSideBtn.addEventListener("click", () => openPlanModal("hills"));
+      els.closePlanBtn.addEventListener("click", closePlanModal);
+      els.planOverlay.addEventListener("click", (e) => { if (e.target === els.planOverlay) closePlanModal(); });
+      els.planTabVip.addEventListener("click", () => switchPlanTab("vip"));
+      els.planTabHills.addEventListener("click", () => switchPlanTab("hills"));
+
+      els.copyRubikaBtn.addEventListener("click", () => {
+        navigator.clipboard.writeText("@Reyh1212111111");
+        showToast("آیدی روبیکا کپی شد: @Reyh1212111111");
+      });
+
+      async function fetchQuotaStatus() {
+        try {
+          const res = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "quota_status" })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            quotaState.isHills = Boolean(data.isHills || data.tier === "hills");
+            quotaState.isVip = Boolean(data.isVip || data.tier === "vip" || quotaState.isHills);
+            if (typeof data.remaining === "number") quotaState.remaining = data.remaining;
+            updateQuotaUI();
+          }
+        } catch {}
+      }
+
+      async function verifyLicense(code, mode) {
+        const statusEl = mode === "hills" ? els.hillsStatusMsg : els.vipStatusMsg;
+        const cleanCode = (code || "").trim();
+        if (!cleanCode) {
+          statusEl.className = "plan-status-msg err";
+          statusEl.textContent = "لطفاً کد را وارد کنید.";
+          return;
+        }
+        statusEl.className = "plan-status-msg";
+        statusEl.textContent = "در حال بررسی کد...";
+        try {
+          const res = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "verify_key", key: cleanCode, code: cleanCode })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) {
+            statusEl.className = "plan-status-msg err";
+            statusEl.textContent = data.error || "کد وارد شده معتبر نیست.";
+            return;
+          }
+          const isHills = Boolean(data.isHills || data.tier === "hills" || mode === "hills");
+          quotaState.isHills = isHills;
+          quotaState.isVip = true;
+          updateQuotaUI();
+
+          if (isHills) {
+            els.hillsCelebration.classList.add("show");
+            statusEl.className = "plan-status-msg ok";
+            statusEl.textContent = "";
+            showToast("دمت گرم هیلزی! اشتراک پریمیوم بینهایت شما فعال شد.");
+          } else {
+            statusEl.className = "plan-status-msg ok";
+            statusEl.textContent = data.message || "اشتراک VIP بینهایت شما فعال شد!";
+            showToast("اشتراک VIP فعال شد");
+          }
+        } catch {
+          statusEl.className = "plan-status-msg err";
+          statusEl.textContent = "خطا در ارتباط با سرور.";
+        }
+      }
+
+      els.activateVipBtn.addEventListener("click", () => verifyLicense(els.vipKeyInput.value, "vip"));
+      els.activateHillsBtn.addEventListener("click", () => verifyLicense(els.hillsCodeInput.value, "hills"));
+
+      updateQuotaUI();
+      fetchQuotaStatus();
       renderHistory();
       renderMessages();
     })();
