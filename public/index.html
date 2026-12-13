@@ -2067,7 +2067,8 @@
             body: JSON.stringify({
               model: modelId,
               temperature: parseFloat(els.tempSlider.value),
-              messages: payloadMessages
+              messages: payloadMessages,
+              licenseKey: savedLicenseKey
             }),
             signal: abortController.signal
           });
@@ -2152,6 +2153,8 @@
 
 
       // Quota, VIP & Hills Members Logic
+      const LICENSE_KEY = "parsi_ai_license_v3";
+      let savedLicenseKey = localStorage.getItem(LICENSE_KEY) || "";
       let quotaState = { remaining: 3, isVip: false, isHills: false };
 
       function updateQuotaUI() {
@@ -2201,12 +2204,16 @@
           const res = await fetch("/api/chat", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "quota_status" })
+            body: JSON.stringify({ action: "quota_status", licenseKey: savedLicenseKey })
           });
           if (res.ok) {
             const data = await res.json();
-            quotaState.isHills = Boolean(data.isHills || data.tier === "hills");
-            quotaState.isVip = Boolean(data.isVip || data.tier === "vip" || quotaState.isHills);
+            quotaState.isHills = Boolean(data.isHills);
+            quotaState.isVip = Boolean(data.vip || data.isVip || quotaState.isHills);
+            if (!quotaState.isVip && savedLicenseKey) {
+              savedLicenseKey = "";
+              localStorage.removeItem(LICENSE_KEY);
+            }
             if (typeof data.remaining === "number") quotaState.remaining = data.remaining;
             updateQuotaUI();
           }
@@ -2227,15 +2234,17 @@
           const res = await fetch("/api/chat", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "verify_key", key: cleanCode, code: cleanCode })
+            body: JSON.stringify({ action: "verify_key", licenseKey: cleanCode })
           });
           const data = await res.json().catch(() => ({}));
-          if (!res.ok || !data.ok) {
+          if (!res.ok || !data.valid) {
             statusEl.className = "plan-status-msg err";
-            statusEl.textContent = data.error || "کد وارد شده معتبر نیست.";
+            statusEl.textContent = data.error || "کد واردشده نامعتبر است.";
             return;
           }
-          const isHills = Boolean(data.isHills || data.tier === "hills" || mode === "hills");
+          savedLicenseKey = cleanCode;
+          localStorage.setItem(LICENSE_KEY, cleanCode);
+          const isHills = Boolean(data.isHills || mode === "hills");
           quotaState.isHills = isHills;
           quotaState.isVip = true;
           updateQuotaUI();
@@ -2247,7 +2256,7 @@
             showToast("دمت گرم هیلزی! اشتراک پریمیوم بینهایت شما فعال شد.");
           } else {
             statusEl.className = "plan-status-msg ok";
-            statusEl.textContent = data.message || "اشتراک VIP بینهایت شما فعال شد!";
+            statusEl.textContent = "اشتراک VIP بینهایت شما فعال شد!";
             showToast("اشتراک VIP فعال شد");
           }
         } catch {
