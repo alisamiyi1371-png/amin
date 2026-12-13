@@ -1,0 +1,4 @@
+{
+  "buildCommand": "echo ready",
+  "outputDirectory": "public"
+}
